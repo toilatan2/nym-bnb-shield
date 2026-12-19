@@ -1,0 +1,22 @@
+{
+  "name": "nym-bnb-shield",
+  "version": "0.1.0",
+  "description": "Network-metadata privacy for BNB Chain agents and wallets: every outbound flow goes through the Nym mixnet, with an egress guard and an auto-generated routing report.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "doctor": "node src/cli.mjs doctor",
+    "report": "node src/cli.mjs report",
+    "wallet": "node src/cli.mjs wallet",
+    "send": "node src/cli.mjs send",
+    "watch": "node src/cli.mjs watch",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@nymproject/mix-fetch": "3.1.2",
+    "@nymproject/mix-dns": "0.3.7",
+    "@nymproject/mix-websocket": "0.3.7",
+    "ethers": "^6.13.0"
+  }
+}

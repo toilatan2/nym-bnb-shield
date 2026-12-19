@@ -1,0 +1,264 @@
+{
+  "generatedAt": "2026-12-17T06:43:50.571Z",
+  "node": "v26.13.1",
+  "versions": {
+    "@nymproject/mix-fetch": "3.1.2",
+    "@nymproject/mix-dns": "0.3.7",
+    "@nymproject/mix-websocket": "0.3.7",
+    "@nymproject/mix-tunnel": "0.3.7"
+  },
+  "runs": 3,
+  "coverage": {
+    "declared": 7,
+    "observedOk": 7,
+    "undeclared": [],
+    "missing": [],
+    "clearnetInProductPhase": 0
+  },
+  "flows": [
+    {
+      "id": "rpc.bsc",
+      "kind": "rpc",
+      "target": "https://bsc-testnet-dataseed.bnbchain.org",
+      "route": "mixnet",
+      "purpose": "BSC testnet JSON-RPC (balance, nonce, gas, send tx, receipts)"
+    },
+    {
+      "id": "rpc.bsc.call",
+      "kind": "rpc",
+      "target": "https://bsc-testnet-dataseed.bnbchain.org",
+      "route": "mixnet",
+      "purpose": "eth_call to read a BEP-20 contract (WBNB symbol)"
+    },
+    {
+      "id": "rpc.opbnb",
+      "kind": "rpc",
+      "target": "https://opbnb-testnet-rpc.bnbchain.org",
+      "route": "mixnet",
+      "purpose": "opBNB testnet JSON-RPC block height"
+    },
+    {
+      "id": "ws.bsc.newheads",
+      "kind": "ws",
+      "target": "wss://bsc-testnet-rpc.publicnode.com",
+      "route": "mixnet",
+      "purpose": "WebSocket subscription to new BSC testnet blocks"
+    },
+    {
+      "id": "api.price",
+      "kind": "http",
+      "target": "https://api.binance.com/api/v3/ticker/price?symbol=BNBUSDT | https://api.coingecko.com/api/v3/simple/price?ids=binancecoin&vs_currencies=usd",
+      "route": "mixnet",
+      "purpose": "BNB/USD price API"
+    },
+    {
+      "id": "api.ipecho",
+      "kind": "http",
+      "target": "https://api.ipify.org?format=json",
+      "route": "mixnet",
+      "purpose": "Echo service, used to prove the exit IP differs from the real IP"
+    },
+    {
+      "id": "dns.resolve",
+      "kind": "dns",
+      "target": "bsc-testnet-dataseed.bnbchain.org",
+      "route": "mixnet",
+      "purpose": "Hostname resolution over DoH inside the mixnet (no system DNS)"
+    }
+  ],
+  "latency": [
+    {
+      "id": "rpc.bsc",
+      "kind": "rpc",
+      "purpose": "BSC testnet JSON-RPC (balance, nonce, gas, send tx, receipts)",
+      "baselineMs": 114.28840000000002,
+      "mixnetMs": 732.5216,
+      "overhead": 6.409413378785597,
+      "baselineOk": "3/3",
+      "mixnetOk": "3/3",
+      "mixnetErrors": []
+    },
+    {
+      "id": "rpc.bsc.call",
+      "kind": "rpc",
+      "purpose": "eth_call to read a BEP-20 contract (WBNB symbol)",
+      "baselineMs": 107.01469999999995,
+      "mixnetMs": 759.4179000000004,
+      "overhead": 7.096388626983029,
+      "baselineOk": "3/3",
+      "mixnetOk": "3/3",
+      "mixnetErrors": []
+    },
+    {
+      "id": "rpc.opbnb",
+      "kind": "rpc",
+      "purpose": "opBNB testnet JSON-RPC block height",
+      "baselineMs": 112.96489999999994,
+      "mixnetMs": 715.164499999999,
+      "overhead": 6.330855867619051,
+      "baselineOk": "3/3",
+      "mixnetOk": "3/3",
+      "mixnetErrors": []
+    },
+    {
+      "id": "ws.bsc.newheads",
+      "kind": "ws",
+      "purpose": "WebSocket subscription to new BSC testnet blocks",
+      "baselineMs": 382.1953000000003,
+      "mixnetMs": 2387.138899999991,
+      "overhead": 6.245861474486968,
+      "baselineOk": "3/3",
+      "mixnetOk": "3/3",
+      "mixnetErrors": []
+    },
+    {
+      "id": "api.price",
+      "kind": "http",
+      "purpose": "BNB/USD price API",
+      "baselineMs": 88.30750000000012,
+      "mixnetMs": 1993.4382000000041,
+      "overhead": 22.573826685162658,
+      "baselineOk": "3/3",
+      "mixnetOk": "3/3",
+      "mixnetErrors": []
+    },
+    {
+      "id": "api.ipecho",
+      "kind": "http",
+      "purpose": "Echo service, used to prove the exit IP differs from the real IP",
+      "baselineMs": 372.71540000000005,
+      "mixnetMs": 737.6934000000037,
+      "overhead": 1.9792404606839527,
+      "baselineOk": "3/3",
+      "mixnetOk": "3/3",
+      "mixnetErrors": []
+    },
+    {
+      "id": "dns.resolve",
+      "kind": "dns",
+      "purpose": "Hostname resolution over DoH inside the mixnet (no system DNS)",
+      "baselineMs": 0.22550000000001091,
+      "mixnetMs": 0.02830000000540167,
+      "overhead": 0.125498891376498,
+      "baselineOk": "3/3",
+      "mixnetOk": "3/3",
+      "mixnetErrors": []
+    }
+  ],
+  "infra": [
+    {
+      "host": "validator.nymtech.net",
+      "ports": [
+        443
+      ],
+      "connections": 6,
+      "lateNym": false
+    },
+    {
+      "host": "nym-exit.ch-4.spectredao.net",
+      "ports": [
+        9001
+      ],
+      "connections": 4,
+      "lateNym": false
+    }
+  ],
+  "violations": [
+    {
+      "time": "2026-12-17T06:43:49.854Z",
+      "kind": "tcp",
+      "host": "api.ipify.org",
+      "port": 443,
+      "stack": [
+        "at Object.connect (node:internal/tls/wrap:1936:13)",
+        "at connect (node:internal/deps/undici/undici:5798:24)",
+        "at Client.connect (node:internal/deps/undici/undici:10315:65)",
+        "at connect (node:internal/deps/undici/undici:10488:27)"
+      ]
+    },
+    {
+      "time": "2026-12-17T06:43:50.566Z",
+      "kind": "dns",
+      "host": "example.com",
+      "port": null,
+      "stack": [
+        "at file:///D:/LN/PythonScript/NymBNB/src/baseline.mjs:125:84",
+        "at tryIt (file:///D:/LN/PythonScript/NymBNB/src/baseline.mjs:101:13)",
+        "at attemptBypass (file:///D:/LN/PythonScript/NymBNB/src/baseline.mjs:125:9)",
+        "at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+      ]
+    },
+    {
+      "time": "2026-12-17T06:43:50.566Z",
+      "kind": "tcp",
+      "host": "1.1.1.1",
+      "port": 443,
+      "stack": [
+        "at Object.connect (node:net:261:17)",
+        "at file:///D:/LN/PythonScript/NymBNB/src/baseline.mjs:128:21",
+        "at new Promise (<anonymous>)",
+        "at file:///D:/LN/PythonScript/NymBNB/src/baseline.mjs:127:5"
+      ]
+    }
+  ],
+  "bypass": [
+    {
+      "name": "global fetch() to the IP echo service",
+      "blocked": true,
+      "detail": "EgressGuard blocked direct connection to api.ipify.org:443"
+    },
+    {
+      "name": "ethers default HTTP transport to the BSC RPC",
+      "blocked": true,
+      "detail": "not a direct connection: rerouted through the mixnet by the process-wide transport"
+    },
+    {
+      "name": "system DNS lookup (dns.lookup) for example.com",
+      "blocked": true,
+      "detail": "EgressGuard blocked DNS lookup for example.com"
+    },
+    {
+      "name": "raw TCP socket to 1.1.1.1:443",
+      "blocked": true,
+      "detail": "EgressGuard blocked direct connection to 1.1.1.1:443"
+    }
+  ],
+  "scan": {
+    "filesScanned": [
+      "agent.mjs",
+      "app.mjs",
+      "chain.mjs",
+      "cli.mjs",
+      "config.mjs",
+      "flows.mjs",
+      "measure.mjs",
+      "report.mjs",
+      "tunnel.mjs",
+      "wallet.mjs"
+    ],
+    "exempt": [
+      "baseline.mjs",
+      "guard.mjs",
+      "scan.mjs"
+    ],
+    "findings": []
+  },
+  "ip": {
+    "direct": "116.96.*.*",
+    "mixnet": "85.17.*.*",
+    "differs": true
+  },
+  "tx": {
+    "network": "BSC testnet",
+    "chainId": 97,
+    "from": "0x3DC0F6d04e0E67132e63c6B00505CCb003bba898",
+    "to": "0x3bAa9D70e4F049a2Ec20f01d1073F905ef0CD51d",
+    "valueBnb": "0.001",
+    "hash": "0x2eb9df3275ff8b92c9888bd8a625b871444f231767cbe8f9ea7cf719dce387b9",
+    "explorer": "https://testnet.bscscan.com/tx/0x2eb9df3275ff8b92c9888bd8a625b871444f231767cbe8f9ea7cf719dce387b9",
+    "blockNumber": 148952866,
+    "status": "success",
+    "note": "Signed locally. Broadcast and receipt polling went through the Nym mixnet.",
+    "time": "2026-12-17T06:16:05.348Z"
+  }
+}

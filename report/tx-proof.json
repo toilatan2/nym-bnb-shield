@@ -1,0 +1,13 @@
+{
+  "network": "BSC testnet",
+  "chainId": 97,
+  "from": "0x3DC0F6d04e0E67132e63c6B00505CCb003bba898",
+  "to": "0x3bAa9D70e4F049a2Ec20f01d1073F905ef0CD51d",
+  "valueBnb": "0.001",
+  "hash": "0x2eb9df3275ff8b92c9888bd8a625b871444f231767cbe8f9ea7cf719dce387b9",
+  "explorer": "https://testnet.bscscan.com/tx/0x2eb9df3275ff8b92c9888bd8a625b871444f231767cbe8f9ea7cf719dce387b9",
+  "blockNumber": 148952866,
+  "status": "success",
+  "note": "Signed locally. Broadcast and receipt polling went through the Nym mixnet.",
+  "time": "2026-12-17T06:16:05.348Z"
+}
